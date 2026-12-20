@@ -1,0 +1,88 @@
+{% extends "Blogapp/layout.html" %}
+{% block title %}Create a Blog Post{% endblock %}
+
+{% block content %}
+<div class="container mt-4 p-5 rounded shadow-sm" style="background-color: #f9f9f9;">
+    <h2 class="text-center mb-4 text-primary">Create a Blog Post</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="id_title" class="form-label">Title Name</label>
+                {{ form.title }}
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="id_image" class="form-label">Course Image</label>
+                {{ form.image }}
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="id_subtitle" class="form-label">Course Subtitle</label>
+                {{ form.subtitle }}
+            </div>
+            <div class="col-md-12 mb-3">
+                <label for="id_description" class="form-label">Course Description</label>
+                {{ form.description }}
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="id_pub_date" class="form-label">Course Publication Date</label>
+                {{ form.pub_date }}
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="id_total_rating" class="form-label">Rating</label>
+                {{ form.total_rating }}
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="id_publisher_name" class="form-label">Name Of Publisher</label>
+                {{ form.publisher_name }}
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary submit-btn">Post</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block styles %}
+
+    <style>
+        /* Footer Styling */
+        footer {
+            background: linear-gradient(45deg, #343a40, #495057); /* Dark gradient background */
+            color: #fff; /* White text */
+            padding: 20px 0; /* Spacing */
+        }
+    
+        footer p {
+            margin: 0; /* Remove default margin */
+            font-size: 1rem; /* Standard text size */
+        }
+    
+        footer a {
+            color: #17a2b8; /* Link color */
+            text-decoration: none; /* Remove underline */
+            font-weight: bold;
+        }
+    
+        footer a:hover {
+            color: #0d6efd; /* Lighter blue on hover */
+            text-decoration: underline; /* Add underline on hover */
+        }
+    
+        footer .social-links a {
+            margin: 0 10px; /* Spacing between links */
+            font-size: 1.5rem; /* Increase icon size */
+            display: inline-block;
+            transition: transform 0.3s ease; /* Smooth hover effect */
+        }
+    
+        footer .social-links a:hover {
+            transform: scale(1.2); /* Enlarge icons on hover */
+            color: #ffc107; /* Yellow highlight on hover */
+        }
+   
+    
+</style>
+{% endblock %}

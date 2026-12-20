@@ -1,0 +1,119 @@
+{% extends "Blogapp/layout.html" %}
+{% block title %}Blog List{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4 text-primary">Blog Posts</h2>
+
+    <div class="row">
+        {% for blog in blogs %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <!-- Blog Image (Make sure it fully fits within the image block) -->
+                <img src="{{ blog.image.url }}" class="card-img-top" alt="{{ blog.title }}" style="object-fit: contain; height: 200px; width: 100%;">
+
+                <div class="card-body d-flex flex-column">
+                    <!-- Blog Title -->
+                    
+                        <a class="title-link" href="{% url 'blogdetails' blog_id=blog.blog_id %}">
+                        {{ blog.title }}</a>
+
+                    <!-- Blog Subtitle (On same line as Instructor Name and Pub Date) -->
+                    <h6 class="card-subtitle mb-2 text-muted">{{ blog.subtitle }}</h6>
+
+                    <!-- Blog Metadata in Flexbox -->
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <!-- Instructor Name -->
+                        <p class="card-text"><strong>Published By:</strong> {{ blog.publisher_name }}</p>
+
+                        <!-- Published Date -->
+                        <p class="card-text"><strong>Published:</strong> {{ blog.pub_date|date:"M d, Y" }}</p>
+                    </div>
+
+                    <!-- Blog Description -->
+                    <p class="card-text mt-3">{{ blog.description|truncatewords:30 }}</p>
+
+                    <!-- Rating -->
+                    <p class="card-text"><strong>Rating:</strong> {{ blog.total_rating }} / 10</p>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-warning" role="alert">
+                No blogs available at the moment.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block styles %}
+<style>
+    .container{
+        padding:19px;
+    }
+    /* Ensure all cards are the same height */
+    .card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .card-body {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Image will now fit completely within the block, maintaining its aspect ratio */
+    .card-img-top {
+        object-fit: contain;  /* Ensures the entire image is visible without cropping */
+        height: 200px;  /* Fixed height to ensure uniformity across all cards */
+        width: 100%;  /* Ensures the image fills the width of the card */
+    }
+
+    /* Style for the subtitle and metadata */
+    .card-subtitle {
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    .card-text {
+        font-size: 0.9rem;
+    }
+
+    .card-body .d-flex {
+        margin-bottom: 10px;
+    }
+    /* Style for the blog title link */
+.title-link {
+    font-size: 1.8rem; /* Larger font size for better readability */
+    color: #007bff; /* Bootstrap primary color (blue) */
+    font-weight: bold; /* Make the title stand out */
+    text-decoration: none; /* Remove default underline */
+    transition: color 0.3s ease, transform 0.3s ease; /* Smooth transition for hover effects */
+}
+
+/* Hover effect: Change color and add slight transformation */
+.title-link:hover {
+    color: #0056b3; /* Darker shade of blue for hover */
+    transform: translateY(-3px); /* Slight upward movement */
+    text-decoration: underline; /* Underline on hover */
+}
+
+/* Active state (when clicked) */
+.title-link:active {
+    color: #003366; /* Even darker shade on click */
+    transform: translateY(1px); /* Slight downward movement on click */
+}
+
+/* Focus state: For accessibility */
+.title-link:focus {
+    outline: none; /* Remove the default outline */
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); /* Add a subtle focus shadow */
+}
+
+</style>
+{% endblock %}

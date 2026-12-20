@@ -1,0 +1,103 @@
+{% extends "Blogapp/layout.html" %}
+
+{% block title %}Blog Detail - {{ blog.title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <!-- Blog Image -->
+                <img src="{{ blog.image.url }}" class="card-img-top" alt="{{ blog.title }}">
+
+                <div class="card-body">
+                    <!-- Blog Title -->
+                    <h2 class="card-title text-primary mb-4">{{ blog.title }}</h2>
+
+                    <!-- Blog Subtitle -->
+                    <h5 class="card-subtitle mb-3 text-muted">{{ blog.subtitle }}</h5>
+
+                    <!-- Blog Description -->
+                    <p class="card-text">{{ blog.description }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block styles %}
+<style>
+    /* Ensure the image is fully visible without cropping */
+    .card-img-top {
+        object-fit: contain; /* Ensures the image fits inside the container without cropping */
+        height: 400px; /* Set a specific height for the image */
+        width: 100%; /* Full width */
+        background-color: #f8f9fa; /* Optional background color in case image doesn't fill space */
+    }
+
+    .card-body {
+        padding: 3rem;
+    }
+
+    /* Title Styles */
+    .card-title {
+        font-size: 2.5rem;
+        color: #0056b3; /* Dark Blue for Title */
+    }
+
+    /* Subtitle Styles */
+    .card-subtitle {
+        font-size: 1.5rem;
+        color: #6c757d; /* Muted gray for subtitle */
+    }
+
+    /* Description Styles */
+    .card-text {
+        font-size: 1.2rem;
+        color: #333; /* Dark text for the description */
+        line-height: 1.5;
+    }
+
+    /* Card and Container Styling */
+    .container {
+        padding-top: 50px; /* Top padding */
+        padding-bottom: 50px; /* Bottom padding */
+    }
+
+    .card {
+        border-radius: 10px;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-body {
+        background-color: #f9f9f9; /* Light background for the body */
+    }
+
+    .card-text {
+        color: #495057;
+    }
+
+    /* Hover Effects for Card */
+    .card:hover {
+        box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.1);
+        transform: translateY(-5px);
+        transition: all 0.3s ease;
+    }
+
+    .container {
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+{% endblock %}
